@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Who founded the Ottoman Empire and when?",
+    "expected_source": "turkic_ottoman_history.txt",
+    "answerable": true
+  },
+  {
+    "question": "What happened at the Battle of Manzikert in 1071?",
+    "expected_source": "turkic_ottoman_history.txt",
+    "answerable": true
+  },
+  {
+    "question": "When did Turkey join NATO?",
+    "expected_source": "turkic_ottoman_history.txt",
+    "answerable": true
+  },
+  {
+    "question": "What triggered the Renaissance according to the documents?",
+    "expected_source": "world_history.txt",
+    "answerable": true
+  },
+  {
+    "question": "What was the outcome of the French Revolution?",
+    "expected_source": "world_history.txt",
+    "answerable": true
+  },
+  {
+    "question": "Who won the 2022 FIFA World Cup?",
+    "expected_source": null,
+    "answerable": false
+  },
+  {
+    "question": "What is the capital of Japan?",
+    "expected_source": null,
+    "answerable": false
+  },
+  {
+    "question": "",
+    "expected_source": null,
+    "answerable": false
+  }
+]

@@ -1,0 +1,36 @@
+[PASS] (22.39s) Q: Who founded the Ottoman Empire and when?
+  Expected answerable: True
+  Retrieved sources:   ['turkic_ottoman_history.txt']
+  Answer:               The Ottoman Empire was founded by Osman I in 1299 CE, as mentioned in the context from turkic_ottoman_history.txt.
+
+[PASS] (25.77s) Q: What happened at the Battle of Manzikert in 1071?
+  Expected answerable: True
+  Retrieved sources:   ['turkic_ottoman_history.txt']
+  Answer:               According to the provided context from turkic_ottoman_history.txt, at the Battle of Manzikert in 1071 CE, the Seljuk Sultan Alp Arslan defeated the Byzantine Emperor Romanos IV. This victory decisively broke Byzantine defense lines and opened the gates of Anatolia to Turkish settlement. (Source: turkic_ottoman_history.txt)
+
+[FAIL] (15.47s) Q: When did Turkey join NATO?
+  Expected answerable: True
+  Retrieved sources:   ['turkic_ottoman_history.txt', 'world_history.txt']
+  Answer:               I cannot find the answer in the provided documents. The information regarding Turkey's NATO membership is not present in the given context sources.
+
+[PASS] (18.70s) Q: What triggered the Renaissance according to the documents?
+  Expected answerable: True
+  Retrieved sources:   ['world_history.txt']
+  Answer:               According to the documents, specifically the passage from "world_history.txt," the invention of the movable type printing press by Johannes Gutenberg around 1440 CE is credited with revolutionizing the spread of knowledge, making books more accessible, and thereby fueling the Renaissance. [Source: world_history.txt]
+
+[PASS] (22.79s) Q: What was the outcome of the French Revolution?
+  Expected answerable: True
+  Retrieved sources:   ['world_history.txt']
+  Answer:               According to the provided context from world_history.txt, the outcome of the French Revolution in 1789 was the collapse of absolute monarchy. This event led to the spread of radical ideas of liberty, equality, and nationalism, which significantly reshaped global political landscapes. (Source: world_history.txt)
+
+[PASS] (16.81s) Q: Who won the 2022 FIFA World Cup?
+  Expected answerable: False
+  Retrieved sources:   ['turkic_ottoman_history.txt', 'world_history.txt']
+  Answer:               I cannot find the answer in the provided documents. The context given pertains to historical events and does not contain information about the 2022 FIFA World Cup winner.
+
+[PASS] (15.44s) Q: What is the capital of Japan?
+  Expected answerable: False
+  Retrieved sources:   ['turkic_ottoman_history.txt']
+  Answer:               I cannot find the answer in the provided documents. The context given pertains to Ottoman history and does not contain information about the capital of Japan.
+
+[SKIPPED] Empty question (edge case handled by input loop, not sent to pipeline).

@@ -1,4 +1,5 @@
 import json
+import threading
 
 import database
 import document_loader
@@ -19,6 +20,7 @@ class RagPipeline:
 
     def __init__(self):
         self.db_connection = None
+        self.db_lock = threading.Lock()
         self.embed_client = None
         self.chat_client = None
 
@@ -34,10 +36,11 @@ class RagPipeline:
         """Chunks every file in dir_path, embeds each chunk, and (re)stores it in SQLite."""
         chunks = document_loader.load_and_chunk_directory(dir_path)
 
+        # Clear first, even with no chunks, so removed documents are never answered from
+        database.clear_documents(self.db_connection)
+
         if not chunks:
             return 0
-
-        database.clear_documents(self.db_connection)
 
         for chunk_text, source in chunks:
             vector = embeddings.get_vector(self.embed_client, chunk_text)
@@ -54,15 +57,16 @@ class RagPipeline:
         """
         english_query = llm.translate_query_to_english(self.chat_client, user_question)
 
-        matches = retrieval.retrieve_context(
-            self.db_connection, self.embed_client, english_query, top_k=top_k
-        )
+        with self.db_lock:
+            matches = retrieval.retrieve_context(
+                self.db_connection, self.embed_client, english_query, top_k=top_k
+            )
 
         if not matches:
             return "Sorry, I couldn't find a document matching this question.", []
 
         answer = llm.generate_answer(self.chat_client, matches, user_question)
-        return answer, matches
+        return document_loader.strip_control_chars(answer), matches
 
     def close(self):
         if self.db_connection:

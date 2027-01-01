@@ -45,6 +45,8 @@ Answer (CLI or Streamlit)
 | `rag_pipeline.py`          | Shared init/ingest/answer logic used by both `main.py` and `app_ui.py` |
 | `main.py`                  | CLI chat loop                                                        |
 | `app_ui.py`                | Streamlit web UI                                                     |
+| `.streamlit/config.toml`   | Localhost-only server, no telemetry, no tracebacks in the page       |
+| `test_security.py`         | Security regression tests, run without any model                     |
 | `eval/`                    | Test question set + evaluation script                                |
 | `test_database.py`, `test_embeddings.py`, `test_llm.py` | Standalone smoke tests for each Foundry Local component |
 
@@ -104,6 +106,19 @@ python eval/run_eval.py
 This prints a PASS/FAIL per question (based on whether the fallback phrase was triggered as
 expected) along with the retrieved sources and response time, and writes the full log to
 `eval/eval_results.txt`.
+
+## Security notes
+
+- The web UI listens on `127.0.0.1` only and has no login. Run it from the project folder so
+  `.streamlit/config.toml` is applied, and do not expose it to a network.
+- Answers and passages are shown as plain text, so content in a document cannot make the
+  browser load remote images.
+- Document text still reaches the model. A document can contain instructions that skew an
+  answer, so only add files you trust and check the retrieved sources. The model has no tools
+  and cannot run anything.
+- `knowledge_base.db` holds your document text unencrypted. It is git-ignored.
+
+Run the security tests with `python -m unittest test_security`.
 
 ## Known limitations
 

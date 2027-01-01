@@ -1,0 +1,11 @@
+[server]
+# Single-user local app: never listen on other network interfaces.
+address = "127.0.0.1"
+
+[browser]
+# The app is meant to run offline, so send no telemetry.
+gatherUsageStats = false
+
+[client]
+# Tracebacks go to the terminal, not to the page.
+showErrorDetails = "none"

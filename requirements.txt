@@ -1,3 +1,4 @@
 foundry-local-sdk==1.2.3
 numpy==2.5.1
-streamlit==1.60.0
+streamlit==1.66.1
+pillow>=13.0.0  # pulled in by streamlit; older versions have known vulnerabilities

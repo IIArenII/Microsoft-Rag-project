@@ -1,4 +1,8 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 knowledge_base.db
+knowledge_base.db-*
+.env
+.streamlit/secrets.toml

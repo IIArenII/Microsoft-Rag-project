@@ -2,8 +2,8 @@ import sqlite3
 import json
 import numpy as np
 
-# Connect to SQLite database (It will create 'knowledge_base.db' file automatically if it doesn't exist)
-db_path = "knowledge_base.db"
+# Use a throwaway in-memory database so this test never touches the app's knowledge_base.db
+db_path = ":memory:"
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
 

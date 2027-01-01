@@ -4,8 +4,11 @@ DB_PATH = "knowledge_base.db"
 
 def setup_database():
     """Initializes the database and ensures the table exists."""
-    conn = sqlite3.connect(DB_PATH)
+    # Streamlit answers each question on a new thread; RagPipeline locks access to this connection.
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     cursor = conn.cursor()
+    # Overwrite deleted rows so text from removed documents does not linger in the file.
+    cursor.execute("PRAGMA secure_delete = ON")
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS documents (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
